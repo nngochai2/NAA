@@ -21,7 +21,7 @@ def test_get_issue_sends_bearer_auth_and_returns_parsed_json(make_client):
 
     assert result == {"key": "PROJ-1", "fields": {"summary": "Test issue"}}
     assert captured["method"] == "GET"
-    assert captured["url"] == "https://insight.fsoft.com.vn/jiradc/rest/api/2/issue/PROJ-1"
+    assert captured["url"] == "https://jira.example.com/jira/rest/api/2/issue/PROJ-1"
     assert captured["auth_header"] == "Bearer test-token"
 
 
@@ -86,7 +86,7 @@ def test_create_issue_with_title_only_defaults_to_task_type(make_client):
             json={
                 "id": "10001",
                 "key": "PROJ-3",
-                "self": "https://insight.fsoft.com.vn/jiradc/rest/api/2/issue/10001",
+                "self": "https://jira.example.com/jira/rest/api/2/issue/10001",
             },
         )
 
@@ -97,10 +97,10 @@ def test_create_issue_with_title_only_defaults_to_task_type(make_client):
     assert result == {
         "id": "10001",
         "key": "PROJ-3",
-        "self": "https://insight.fsoft.com.vn/jiradc/rest/api/2/issue/10001",
+        "self": "https://jira.example.com/jira/rest/api/2/issue/10001",
     }
     assert captured["method"] == "POST"
-    assert captured["url"] == "https://insight.fsoft.com.vn/jiradc/rest/api/2/issue"
+    assert captured["url"] == "https://jira.example.com/jira/rest/api/2/issue"
     fields = captured["body"]["fields"]
     assert fields["project"] == {"key": "PROJ"}
     assert fields["summary"] == "Fix login bug"
@@ -188,7 +188,7 @@ def test_update_issue_with_only_title_sends_only_summary_field(make_client):
     client.update_issue("PROJ-1", title="New title")
 
     assert captured["method"] == "PUT"
-    assert captured["url"] == "https://insight.fsoft.com.vn/jiradc/rest/api/2/issue/PROJ-1"
+    assert captured["url"] == "https://jira.example.com/jira/rest/api/2/issue/PROJ-1"
     assert captured["body"] == {"fields": {"summary": "New title"}}
 
 
@@ -260,7 +260,7 @@ def test_create_link_sends_correct_request_body(make_client):
     client.create_link("PROJ-1", "PROJ-2", "10000")
 
     assert captured["method"] == "POST"
-    assert captured["url"] == "https://insight.fsoft.com.vn/jiradc/rest/api/2/issueLink"
+    assert captured["url"] == "https://jira.example.com/jira/rest/api/2/issueLink"
     assert captured["body"] == {
         "type": {"id": "10000"},
         "inwardIssue": {"key": "PROJ-1"},
@@ -306,9 +306,7 @@ def test_do_transition_sends_correct_request_body(make_client):
     client.do_transition("PROJ-1", "11")
 
     assert captured["method"] == "POST"
-    assert (
-        captured["url"] == "https://insight.fsoft.com.vn/jiradc/rest/api/2/issue/PROJ-1/transitions"
-    )
+    assert captured["url"] == "https://jira.example.com/jira/rest/api/2/issue/PROJ-1/transitions"
     assert captured["body"] == {"transition": {"id": "11"}}
 
 

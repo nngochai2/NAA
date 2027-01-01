@@ -24,9 +24,9 @@ def _jira(meta, body=b"", seen=None):
     def handler(request: httpx.Request) -> httpx.Response:
         if seen is not None:
             seen.append((str(request.url), request.headers.get("authorization")))
-        if request.url.path.startswith("/jiradc/rest/api/2/attachment/"):
+        if request.url.path.startswith("/jira/rest/api/2/attachment/"):
             return httpx.Response(200, json=meta)
-        if request.url.path.startswith("/jiradc/secure/attachment/"):
+        if request.url.path.startswith("/jira/secure/attachment/"):
             return httpx.Response(200, content=body)
         return httpx.Response(404, json={"errorMessages": ["nope"]})
 
@@ -78,10 +78,7 @@ def test_get_attachment_returns_image_content_for_png(make_client):
     assert result[1].mimeType == "image/png"
     assert base64.b64decode(result[1].data) == PNG
     download_url, auth = seen[-1]
-    assert (
-        download_url
-        == "https://insight.fsoft.com.vn/jiradc/secure/attachment/10042/screen%20shot.png"
-    )
+    assert download_url == "https://jira.example.com/jira/secure/attachment/10042/screen%20shot.png"
     assert auth == "Bearer test-token"
 
 

@@ -15,7 +15,7 @@ def make_client():
 
     def _make(handler) -> JiraClient:
         return JiraClient(
-            base_url="https://insight.fsoft.com.vn/jiradc",
+            base_url="https://jira.example.com/jira",
             token="test-token",
             transport=httpx.MockTransport(handler),
         )
