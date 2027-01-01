@@ -52,8 +52,10 @@ ORDER BY impl.fqn
 """
 
 CLASS_LAYER_PATH = """
-MATCH (entry:Type)-[:INVOKES*1..6]->(m:Method)<-[:DECLARES]-(t:Type {name: $className})
-WHERE any(label IN labels(entry) WHERE label IN
+MATCH (t:Type {name: $className})-[:DECLARES]->(m:Method)
+MATCH (entry:Type)-[:DECLARES]->(:Method)-[:INVOKES*1..6]->(m)
+WHERE entry <> t
+  AND any(label IN labels(entry) WHERE label IN
       ['Delegator','BusinessController','Facade','FacadeBean','Finder','Searcher'])
 RETURN DISTINCT labels(entry) AS entryLayers, entry.fqn AS fqn
 ORDER BY fqn
