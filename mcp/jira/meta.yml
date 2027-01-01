@@ -9,7 +9,7 @@ credentials:
   - key: JIRA_URL
     label: "Jira Base URL"
     secret: false
-    placeholder: "https://insight.fsoft.com.vn/jiradc"
+    placeholder: "https://jira.example.com/jira"
   - key: JIRA_PROJECT_KEY
     label: "Project Key"
     secret: false

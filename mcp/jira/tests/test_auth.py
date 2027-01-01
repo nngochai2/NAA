@@ -7,9 +7,7 @@ from jira_mcp.config import JiraConfig
 
 @pytest.fixture
 def base_config():
-    return JiraConfig(
-        url="https://insight.fsoft.com.vn/jiradc", project_key="PROJ", ssl_verify=True
-    )
+    return JiraConfig(url="https://jira.example.com/jira", project_key="PROJ", ssl_verify=True)
 
 
 def test_resolve_client_from_headers_with_valid_bearer_wires_token_and_base_url(base_config):
@@ -25,7 +23,7 @@ def test_resolve_client_from_headers_with_valid_bearer_wires_token_and_base_url(
     )
     client.get_issue("PROJ-1")
 
-    assert captured["url"] == "https://insight.fsoft.com.vn/jiradc/rest/api/2/issue/PROJ-1"
+    assert captured["url"] == "https://jira.example.com/jira/rest/api/2/issue/PROJ-1"
     assert captured["auth_header"] == "Bearer jdoe-token"
 
 

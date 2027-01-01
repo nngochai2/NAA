@@ -487,7 +487,7 @@ Exposes issues from a self-hosted Jira Data Center project's Kanban board (REST 
 Optional: `JIRA_SSL_VERIFY` (default `true`; set `false` for a self-signed/internal-CA instance).
 
 ```dotenv
-JIRA_URL=https://insight.fsoft.com.vn/jiradc
+JIRA_URL=https://jira.example.com/jira
 JIRA_PROJECT_KEY=
 JIRA_SSL_VERIFY=true
 ```
